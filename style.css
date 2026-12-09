@@ -1,7 +1,7 @@
 body {
     background: #2A2A2A;
     color: white;
-    font-family: Arial, sans-serif;
+    font-family: Istok Web, sans-serif;
 }
 header {
     border-bottom: 2px solid black;
@@ -27,6 +27,9 @@ nav {
     color: #F8FFF8;
     cursor: pointer;
 }
+.tool-container {
+    margin-top: 102px;
+}
 .guitar-button {
     background-color: #004E71;
     border: none;
@@ -44,10 +47,8 @@ nav {
     margin-left: 24px;
 
 }
-#electric{
-}
-
 #nylonFretboard {
+    margin-top:  8px;
     display: grid;
     grid-template-columns: 22.5fr
     36.482fr 34.434fr 32.501fr 30.677fr
@@ -63,6 +64,31 @@ nav {
 }
 #noteIndicators {
     display: flex;
-    justify-content: center, space-around;
-    
+    justify-content: space-around;
+    justify-items: center;
+    align-items: center;
+}
+#noteIndicators div {
+    width: 46px;
+    height: 33px;
+    background-color: #1A1A1A;
+    border: 2px solid #000000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 24px;
+}
+#scaleIndicators {
+    display: flex;
+    justify-content: row, space-around;
+    flex-wrap: wrap;
+
+}
+#scaleIndicators div {
+    width: 96px;
+    height: 144px;
+    background-color: #1A1A1A;
+    border: 2px solid #000000;
+    border-radius: 8px;
+    margin: 4px;
 }
