@@ -6,19 +6,22 @@ body {
 header {
     border-bottom: 2px solid black;
     background-color: #1A1A1A;
-    padding-top: 34px;
-    padding-bottom: 34px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
 }
 nav {
-    padding-left: 16px;
-    padding-right: 16px;
     display: flex;
+
 }
 .nav-link {
     color: #F8FFF8;
     background-color: #1A1A1A;
     border-right: 2px groove #4D4D4D;
     text-decoration: none;
+    padding: 18px;
+    margin: 6px;
 }
 .main-button {
     margin-left: auto;
@@ -45,22 +48,49 @@ nav {
 #acoustic {
     background-color: #00BFFF;
     margin-left: 24px;
-
+}
+#fretboard-container {
+    position: relative;
+    overflow-x: clip;              
+    overflow-y: visible;           
+    margin: 0 -8px;                /* cancels body's 8px margin: edge to edge */
+    aspect-ratio: 2665 / 450;      /* open column to 12th fret / neck height */
+    container-type: inline-size;
+}
+/* numbers are pixels in nylon-guitar.png (4096 x 859) */
+#nylonGuitar {
+    position: absolute;
+    width: 153.7%;                 /* 4096 / 2665 */
+    height: auto;
+    left: -46.47%;                 /* -1238.5 / 2665 */
+    top: -46.67%;                  /* -210 / 450 */
+    pointer-events: none;          
 }
 #nylonFretboard {
-    margin-top:  8px;
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    width: 100%;
+    top: 4.44%;                    /* (230 - 210) / 450 */
+    height: 87.67%;                /* 394.5 / 450 */
     display: grid;
-    grid-template-columns: 22.5fr
-    36.482fr 34.434fr 32.501fr 30.677fr
-    28.956fr 27.330fr 25.796fr 24.349fr
-    22.982fr 21.692fr 20.475fr 19.326fr;
-    grid-template-rows: repeat(6, 2em);
-    background-color: #F8FFF8;
+    grid-template-columns:
+        minmax(0, 22.5fr)   minmax(0, 36.482fr) minmax(0, 34.434fr)
+        minmax(0, 32.501fr) minmax(0, 30.677fr) minmax(0, 28.956fr)
+        minmax(0, 27.330fr) minmax(0, 25.796fr) minmax(0, 24.349fr)
+        minmax(0, 22.982fr) minmax(0, 21.692fr) minmax(0, 20.475fr)
+        minmax(0, 19.326fr);
+    grid-template-rows: repeat(6, minmax(0, 1fr));
 }
 #nylonFretboard div {
-    color: black;
-    border: 2px solid #000000;
-    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.3cqw;
+    font-weight: bold;
+    color: white;
+    text-shadow: 0 0 3px black, 0 0 3px black;
+    outline: 1px solid red;      /* alignment guide: delete when happy */
 }
 #noteIndicators {
     display: flex;
@@ -82,7 +112,6 @@ nav {
     display: flex;
     justify-content: row, space-around;
     flex-wrap: wrap;
-
 }
 #scaleIndicators div {
     width: 96px;
@@ -91,4 +120,9 @@ nav {
     border: 2px solid #000000;
     border-radius: 8px;
     margin: 4px;
+}
+.projects {
+    display: flex;
+    justify-content: space-around;
+    background-color: #1A1A1A;
 }
