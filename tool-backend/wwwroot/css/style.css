@@ -53,7 +53,7 @@ nav {
     position: relative;
     overflow-x: clip;              
     overflow-y: visible;           
-    margin: 0 -8px;                /* cancels body's 8px margin: edge to edge */
+    margin: 0 -8px;               
     aspect-ratio: 2665 / 450;      /* open column to 12th fret / neck height */
     container-type: inline-size;
 }
@@ -93,7 +93,7 @@ nav {
     outline: 1px solid red;      /* alignment guide: delete when happy */
 }
 #noteIndicators {
-    display: flex;
+    display: grid;
     justify-content: space-around;
     justify-items: center;
     align-items: center;
