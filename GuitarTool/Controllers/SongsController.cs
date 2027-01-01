@@ -1,11 +1,20 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using GuitarTool.Data;
+using Microsoft.AspNetCore.Mvc;
 
 namespace GuitarTool.Controllers;
 
 public class SongsController : Controller
 {
+    private readonly ToolDbContext _context;
+
+    public SongsController(ToolDbContext context)
+    {
+        _context = context;
+    }
+    
     public IActionResult Index()
     {
-        return View(); // Views/
+        var songs = _context.Songs.OrderBy(song => song.Name).ToList();
+        return View(songs); //Views/Songs
     }
 }

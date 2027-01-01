@@ -1,9 +1,12 @@
-﻿@{
+﻿@model List<GuitarTool.Models.Song>
+
+@{
     ViewData["Title"] = "Album";
 }
 
 
-<div class="projects"> 
-    <div>SONG</div><div>SONG</div><div>SONG</div>
-    </div>
+@foreach (var song in Model)
+{
+    <p>@song.Name</p>
+}
 
