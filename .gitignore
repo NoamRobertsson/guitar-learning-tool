@@ -55,3 +55,14 @@ CodeCoverage/
 *.VisualState.xml
 TestResult.xml
 nunit-*.xml
+
+# JetBrains Rider Workspace
+.idea/
+
+# VS Code Workspace
+.vscode/
+
+# Database files
+*.db
+*.db-shm
+*.db-wal
