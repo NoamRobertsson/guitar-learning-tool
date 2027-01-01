@@ -11,9 +11,11 @@ header {
     left: 0;
     right: 0;
 }
+h1 {
+    position: absolute;
+}
 nav {
     display: flex;
-
 }
 .nav-link {
     color: #F8FFF8;
