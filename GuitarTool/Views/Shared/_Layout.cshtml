@@ -1,0 +1,26 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Istok+Web:wght@@400;700&display=swap">
+    <link rel="stylesheet" href="/css/style.css" type="text/css">
+</head>
+<body>
+<header>
+    <nav>
+        <img src="logo.png" alt="Logo">
+        <a asp-controller="Home" asp-action="Index" class = "nav-link">HOME</a>
+        <a asp-controller="Home" asp-action="Tool" class = "nav-link">TOOL</a>
+        <a asp-controller="Songs" asp-action="Index" class = "nav-link">ALBUM</a>
+      
+        <button type="button" class = "main-button">LOG IN</button>
+    </nav>
+</header>
+<main>
+    @RenderBody()
+</main>
+<footer>...</footer>
+</body>
+</html>
