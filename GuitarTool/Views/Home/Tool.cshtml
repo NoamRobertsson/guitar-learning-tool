@@ -35,5 +35,11 @@
         <div id="scaleIndicators">
             <div>MAJOR</div><div>MINOR</div><div>PENTATONIC</div><div>BLUES</div>
         </div>
+        <form class="save-bar" asp-controller="SongsController" asp-action="Create" method="post">
+            <label asp-for="Name">Cake name</label>
+            <input asp-for="Name">
+            <button type="submit">Save</button>
+            <span asp-validation-for="Name"></span>
+        </form>
       
     </div>

@@ -1,4 +1,5 @@
 ﻿using GuitarTool.Data;
+using GuitarTool.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GuitarTool.Controllers;
@@ -16,5 +17,19 @@ public class SongsController : Controller
     {
         var songs = _context.Songs.OrderBy(song => song.Name).ToList();
         return View(songs); //Views/Songs
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult Create(Song song)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View(song);
+        }
+
+        _context.Songs.Add(song);
+        _context.SaveChanges();
+        return RedirectToAction(nameof(Index));
     }
 }
